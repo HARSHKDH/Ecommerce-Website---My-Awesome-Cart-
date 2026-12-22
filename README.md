@@ -112,3 +112,7 @@ If you created a superuser, you can manage products, orders, and order updates v
 
 ## License
 This project is released under the MIT License (see `LICENSE`).
+
+
+## Production configuration
+Install from requirements.txt, then run `sh start.sh` on Python 3.12. Configure DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS and DATABASE_URL in the host environment. Development commands require DJANGO_DEBUG=true. The startup command imports the original 21-product demo catalog only into an empty database; it never imports customer, order, contact or account data from the old SQLite file. Bundled catalog images are collected into static files. New administrator-uploaded images require durable media storage configured separately before production use. Checkout records orders locally; this project does not include a payment gateway.

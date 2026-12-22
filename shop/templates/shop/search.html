@@ -1,7 +1,4 @@
-{% extends 'shop/basic.html' %} 
-
-
-
-
-{% block title%} Search Results - My Awesome Cart{% endblock %}
-{% block body%} This is our search page {% endblock%}
+{% extends 'shop/basic.html' %}
+{% block title %}Search Results - My Awesome Cart{% endblock %}
+{% block body %}<div class="container py-4"><h2>Search results{% if query %} for {{ query }}{% endif %}</h2>
+{% for product in products %}<div class="card my-2"><div class="card-body"><h5><a href="{% url 'Product View' product.id %}">{{ product.product_name }}</a></h5><p>{{ product.desc }}</p><strong>₹{{ product.price }}</strong></div></div>{% empty %}<p>No matching products. Try another search.</p>{% endfor %}</div>{% endblock %}
