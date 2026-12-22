@@ -368,7 +368,7 @@
                     <div class="flash-sale-badge">Flash Sale</div>
                     {% endif %}
                     
-                    <img src='/media/{{i.image}}' class="product-image" alt="{{i.product_name}}">
+                    <img src='{% if i.image %}{{ i.image.url }}{% endif %}' class="product-image" alt="{{i.product_name}}">
                     
                     <div class="product-info">
                         <div class="product-category">{{i.category}}</div>

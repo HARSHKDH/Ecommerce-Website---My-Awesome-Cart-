@@ -285,7 +285,7 @@
             <!-- Product Image Section -->
             <div class="col-md-6">
                 <div class="product-image-section">
-                    <img src="/media/{{product.image}}" class="product-main-image" alt="{{product.product_name}}">
+                    <img src="{% if product.image %}{{ product.image.url }}{% endif %}" class="product-main-image" alt="{{product.product_name}}">
                 </div>
             </div>
             

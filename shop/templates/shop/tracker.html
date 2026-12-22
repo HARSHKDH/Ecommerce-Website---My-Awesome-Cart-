@@ -189,80 +189,14 @@
                 <p class="text-muted">Enter your order ID to check the current status of your delivery</p>
             </div>
             
-            <div class="tracking-form">
-                <div class="tracking-input-group">
-                    <input type="text" class="tracking-input" id="order-id-input" placeholder="Enter your Order ID (e.g. AWCMY12345)" required>
-                </div>
-                <button class="tracking-btn" id="track-order-btn">
-                    <i class="fas fa-search mr-2"></i> Track Order
-                </button>
-            </div>
-            
-            <div class="tracking-result" id="tracking-result">
-                <div class="status-icon status-confirmed">
-                    <i class="fas fa-truck-loading"></i>
-                </div>
-                <h3>Your Order Is On The Way!</h3>
-                <p class="lead">Your item will be delivered soon</p>
-                
-                <div class="tracking-timeline">
-                    <div class="timeline-progress">
-                        <div class="timeline-progress-bar" id="timeline-progress" style="width: 75%;"></div>
-                    </div>
-                    <div class="timeline-steps">
-                        <div class="timeline-step completed">
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <div class="timeline-step completed">
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <div class="timeline-step active">
-                            <i class="fas fa-truck"></i>
-                        </div>
-                        <div class="timeline-step">
-                            <i class="fas fa-home"></i>
-                        </div>
-                    </div>
-                    <div class="timeline-labels">
-                        <div class="timeline-label">Order Confirmed</div>
-                        <div class="timeline-label">Processing</div>
-                        <div class="timeline-label">Shipped</div>
-                        <div class="timeline-label">Delivered</div>
-                    </div>
-                </div>
-                
-                <div class="order-details">
-                    <h4 class="mb-3">Order Details</h4>
-                    <div class="detail-row">
-                        <span>Order ID:</span>
-                        <span id="detail-order-id">AWCMY12345</span>
-                    </div>
-                    <div class="detail-row">
-                        <span>Order Date:</span>
-                        <span id="detail-order-date">September 12, 2023</span>
-                    </div>
-                    <div class="detail-row">
-                        <span>Estimated Delivery:</span>
-                        <span id="detail-delivery-date">September 15, 2023</span>
-                    </div>
-                    <div class="detail-row">
-                        <span>Shipping Address:</span>
-                        <span id="detail-address">123 Main St, City, State 12345</span>
-                    </div>
-                    <div class="detail-row">
-                        <span>Contact:</span>
-                        <span id="detail-contact">+1 (123) 456-7890</span>
-                    </div>
-                </div>
-                
-                <div class="support-section">
-                    <p>Need help with your order?</p>
-                    <div class="support-card">
-                        <h5><i class="fas fa-headset mr-2"></i>Customer Support</h5>
-                        <p>Call us at <strong>1-800-AWESOME</strong> or email <strong>support@myawesomecart.com</strong></p>
-                    </div>
-                </div>
-            </div>
+            <form id="tracking-form" class="tracking-form" method="post">
+              {% csrf_token %}
+              <input name="orderId" class="tracking-input" id="order-id-input" placeholder="Order ID" required inputmode="numeric">
+              <input name="email" class="tracking-input" type="email" placeholder="Order email" required>
+              <button class="tracking-btn" id="track-order-btn" type="submit">Track Order</button>
+            </form>
+            <div id="tracking-feedback" role="status" class="mt-3"></div>
+            <ul id="tracking-updates" class="list-group mt-3"></ul>
         </div>
     </div>
 </div>
@@ -270,64 +204,25 @@
 
 {% block js %}
 <script>
-$(document).ready(function() {
-    // Check if order ID is passed in URL parameters
-    const urlParams = new URLSearchParams(window.location.search);
-    const orderId = urlParams.get('order_id');
-    if (orderId) {
-        $('#order-id-input').val(orderId);
-        trackOrder();
+document.getElementById('order-id-input').value = new URLSearchParams(location.search).get('orderId') || '';
+document.getElementById('tracking-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const feedback = document.getElementById('tracking-feedback');
+  const updates = document.getElementById('tracking-updates');
+  updates.replaceChildren();
+  feedback.textContent = 'Checking order…';
+  try {
+    const response = await fetch(location.pathname, {method:'POST', body:new FormData(event.target)});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || 'Unable to track order.');
+    feedback.textContent = 'Order #' + data.order_id + (data.updates.length ? '' : ' — no updates yet.');
+    for (const update of data.updates) {
+      const li = document.createElement('li');
+      li.className = 'list-group-item';
+      li.textContent = update.update_desc + ' — ' + new Date(update.timestamp).toLocaleString();
+      updates.append(li);
     }
-    
-    // Track order when button is clicked
-    $('#track-order-btn').click(function() {
-        trackOrder();
-    });
-    
-    // Also track when Enter is pressed in the input field
-    $('#order-id-input').keypress(function(e) {
-        if (e.which == 13) {
-            trackOrder();
-            return false;
-        }
-    });
-    
-    function trackOrder() {
-        const orderId = $('#order-id-input').val().trim();
-        
-        if (!orderId) {
-            alert('Please enter your order ID');
-            return;
-        }
-        
-        // In a real application, you would make an API call here
-        // For this demo, we'll simulate a successful tracking result
-        
-        // Show loading state
-        $('#track-order-btn').html('<i class="fas fa-spinner fa-spin mr-2"></i> Tracking...');
-        
-        // Simulate API call delay
-        setTimeout(function() {
-            // Update order details with the entered ID
-            $('#detail-order-id').text(orderId);
-            
-            // Show the tracking result with animation
-            $('#tracking-result').fadeIn(800);
-            
-            // Reset button
-            $('#track-order-btn').html('<i class="fas fa-search mr-2"></i> Track Order');
-            
-            // Scroll to results
-            $('html, body').animate({
-                scrollTop: $('#tracking-result').offset().top - 100
-            }, 1000);
-        }, 1500);
-    }
-    
-    // Initialize the progress bar animation
-    setTimeout(function() {
-        $('#timeline-progress').css('width', '75%');
-    }, 500);
+  } catch (error) { feedback.textContent = error.message; }
 });
 </script>
 {% endblock %}

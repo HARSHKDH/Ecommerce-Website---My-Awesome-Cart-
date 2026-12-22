@@ -1,0 +1,275 @@
+[
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "product_name": "iPhone 16 Pro",
+      "category": "Electronics",
+      "subcategory": "Phone",
+      "price": 150000,
+      "desc": "A18 Bionic Chip: Built on second-gen 3nm tech; 30% faster CPU, up to 40% faster GPU, with ray-tracing for console-level gaming performance. Ideal for graphics-intensive tasks and smooth multitasking.  Apple  Advanced Safety & Connectivity: Includes Emergency SOS via satellite, messaging and location",
+      "pub_date": "2025-09-05",
+      "image": "shop/images/Apple_iPhone_14_Pro_And_Pro_Max_Live_Image_Check_Out_The_Latest_Renders_Here.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "product_name": "LG 9 kg Fully-Automatic Front Load (AI Direct Driv",
+      "category": "Electronics",
+      "subcategory": "Washing Machine",
+      "price": 30000,
+      "desc": "AI-driven motions adapt to fabric type for gentle yet deep cleaning.  Steam and Allergy Care features are perfect for sensitive skin.  Wi-Fi connectivity enables remote control.",
+      "pub_date": "2025-09-05",
+      "image": "shop/images/Washing_machine_isolated_on_white____Premium_Photo.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "product_name": "Nike Vaporfly 4",
+      "category": "Accessories",
+      "subcategory": "Shoes",
+      "price": 80000,
+      "desc": "A highly versatile trainer that combines a responsive ZoomX/SR-02 midsole and a propulsive plate. Lightweight and comfy, it bridges everyday training and speed sessions effectively. TechRadar rightly praises it as one of Nike’s best all-rounders",
+      "pub_date": "2025-09-05",
+      "image": "shop/images/Nike_Air_Jordan_1__A_Legend_Reimagined.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "product_name": "Asus Zenbook 14 OLED",
+      "category": "Electronics",
+      "subcategory": "Laptop",
+      "price": 65000,
+      "desc": "Highlights: Vibrant 14-inch OLED touchscreen, strong integrated GPU, superb battery life (~16 hrs), lightweight (~3 lbs)  PCWorld  Best for: Most users seeking portability, excellent display, and all-around performance.",
+      "pub_date": "2025-09-05",
+      "image": "shop/images/Gateway_17_3.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "product_name": "Aviator Sunglasses",
+      "category": "Accessories",
+      "subcategory": "Sunglasses",
+      "price": 999,
+      "desc": "Lenses in shades of yellow, orange, pink, and purple are trending, offering expressive, style-forward looks—though they're lighter and more for aesthetics than deep sun protection.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/GENTLE_MONSTER_Official_Site.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "product_name": "MEN Hand Bracelet",
+      "category": "Accessories",
+      "subcategory": "Bracelet",
+      "price": 1999,
+      "desc": "Add a personal touch with custom engravings—names, quotes, dates, or coordinates—making them thoughtful gifts or meaningful accessories",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/BKE_Box_Chain_Bracelet_-_Mens.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+      "product_name": "Silver Chain(MEN)",
+      "category": "Accessories",
+      "subcategory": "Chains",
+      "price": 2499,
+      "desc": "Classic and versatile: uniform oval or round links connected one after another.  Ideal for everyday wear and perfectly pairs with pendants.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/download_1.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+      "product_name": "OLED evo Series (OLED evo):",
+      "category": "Electronics",
+      "subcategory": "Televison",
+      "price": 49999,
+      "desc": "Powered by the Alpha AI Processor Gen2 for smarter, personalized viewing and sound, the OLED evo lineup includes modes like AI Welcome, AI Voice ID, and a dedicated AI Magic Remote.  LG JP +1  Visual enhancements include Brightness Booster Ultimate for striking brightness and perfect blacks, Dynamic",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/ทว_LG_HD_Digital_TV_รน_49LB551T.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 9,
+    "fields": {
+      "product_name": "Sujata Powermatic  900 Watts Juicer Mixer Grinder",
+      "category": "Electronics",
+      "subcategory": "Mixer",
+      "price": 8999,
+      "desc": "Why it stands out: Equipped with a 900 W motor that runs at 22,000 RPM and features a honeycomb filter mesh for higher juice extraction. Its durable build (double ball bearings, shock-proof design) is widely trusted by both households and small juice businesses",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/Juicer_Mixer_Grinder__Upto_70_Off_on_Mixer_Grinders__Juicers.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 10,
+    "fields": {
+      "product_name": "Classic Blue Straight Fit Jeans",
+      "category": "Clothes",
+      "subcategory": "Jeans",
+      "price": 1249,
+      "desc": "Relaxed and Baggy Fits are gaining popularity, signaling a shift away from ultra-skinny jeans. Pakhie Accio  Wide-Leg and High-Rise Styles—including flared and bootcut silhouettes—are favored for their flattering, leg-lengthening looks",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/Topshop_Clothing_Shoes__Accessories___ASOS.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 11,
+    "fields": {
+      "product_name": "Black Tshirt For Men",
+      "category": "Clothes",
+      "subcategory": "Tshirt",
+      "price": 399,
+      "desc": "A classic with a round neckline and no collar—originally designed for naval crews. Wikipedia Gelato  A wardrobe staple that's versatile for layering or solo wear",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/starter.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 12,
+    "fields": {
+      "product_name": "Chambray / Linen / Flannel / Denim Shirt for Men",
+      "category": "Clothes",
+      "subcategory": "Shirt",
+      "price": 1499,
+      "desc": "Chambray – lightweight like denim, but more breathable and versatile. Bewakoof  Linen – breezy and great for warm weather. FRACNIX  Flannel – cozy and textured, ideal for layering.  Denim – rugged and structured.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/branded_mens_shirts_.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 13,
+    "fields": {
+      "product_name": "Linen Trousers for Men",
+      "category": "Clothes",
+      "subcategory": "Trousers",
+      "price": 1999,
+      "desc": "Fabric: Breathable linen or linen blends  Perfect for: Summer; casual or tropical occasions with breezy, light styling",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/blue_trouser.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 14,
+    "fields": {
+      "product_name": "Rothy’s The Mary Jane Heel for Women",
+      "category": "Accessories",
+      "subcategory": "Heels",
+      "price": 4999,
+      "desc": "Why it's great: Stretchy upper for easy slip-on, lightweight, cushioned insole, and comfortable even with a higher heel",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/sapato.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 15,
+    "fields": {
+      "product_name": "Nike White Sneakers for Men",
+      "category": "Accessories",
+      "subcategory": "Shoes",
+      "price": 1449,
+      "desc": "Cushlon 3.0 foam plus Zoom Air unit offer stability and smooth stride—ideal for structured, comfortable daily runs",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/Tênis_Casuais_Brancos_Masculinos_de_Sola_Grossa_Confortáveis_e_Leves.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 16,
+    "fields": {
+      "product_name": "Tissot Gentleman Men's Watch for Men",
+      "category": "Accessories",
+      "subcategory": "Watch",
+      "price": 7999,
+      "desc": "Looking for a classic mechanical piece? Go with Shinola, Tissot, or Hamilton depending on budget and style.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/Classic_Mens_Chronograph_Sports_Watch_2024___Waterproof__Luminous.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 17,
+    "fields": {
+      "product_name": "Tommy Hilfiger Quartz Black Dial Men",
+      "category": "Accessories",
+      "subcategory": "Watch",
+      "price": 4999,
+      "desc": "Refined Swiss automatic with date functionality—suits both office and casual looks.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/Alibaba_China_manufacturer_full_stainless_steel_three_eyes_luxury_man_watch.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 18,
+    "fields": {
+      "product_name": "OPPO Reno 12",
+      "category": "Electronics",
+      "subcategory": "Phone",
+      "price": 29999,
+      "desc": "Features a mermaid-core color-shifting design, vibrant AMOLED display (6.59\", 120 Hz, 1,200 nits), and the powerful Dimensity 8350 chip. Includes 50 MP Sony main cam, 50 MP telephoto, 8 MP ultrawide, plus AI tools like LivePhoto Pro and AI Flash. Impressive 6,000 mAh battery with 80W fast charging.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/OPPO_Launches_Reno12_Series_5G_in_the_Philippines_Now_Available_for_Pre-order.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 19,
+    "fields": {
+      "product_name": "MorrisMos Giant Teddy Bear",
+      "category": "Toys",
+      "subcategory": "Teddy Bear",
+      "price": 999,
+      "desc": "Enjoy playing wiht the best bear",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/download_2.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 20,
+    "fields": {
+      "product_name": "Zara Overcoat for Women",
+      "category": "Clothes",
+      "subcategory": "Overcoat",
+      "price": 1499,
+      "desc": "Best Comfortable  Wear for your office work and meetings.",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/UK_Womens_Fashion_Must-Haves.jpeg"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 21,
+    "fields": {
+      "product_name": "Robot Toys for boys",
+      "category": "Toys",
+      "subcategory": "Robot",
+      "price": 1500,
+      "desc": "Best to play along with friends",
+      "pub_date": "2025-09-06",
+      "image": "shop/images/Programmable_Toys_For_Boys.jpeg"
+    }
+  }
+]
