@@ -1,138 +1,114 @@
-# My Awesome Cart — Django E-Commerce Website
+# My Awesome Cart – Django E‑Commerce Demo
 
-**My Awesome Cart** is a server-rendered e-commerce storefront built with Django. Visitors can browse a product catalogue, open product detail pages, search for products, add items to a cart, place an order through a checkout page, and track that order. A separate marketing landing page introduces the store.
+**My Awesome Cart** is a small, server‑rendered e‑commerce website built with Django. It showcases a typical online‑store workflow – product browsing, detail pages, search, a client‑side cart, checkout, and order tracking – together with a separate marketing landing page.
 
-This is a learning / portfolio project. It runs on Django's defaults: a SQLite database, Django's template engine, and Bootstrap 5, Font Awesome, and Google Fonts loaded from public CDNs. There is no JavaScript build step and no payment-gateway integration — checkout records order details in the database.
+The project is intended as a learning / portfolio piece, demonstrating how to wire up Django models, views, templates, and the admin interface without any external JavaScript build steps or payment gateway integration.
+
+---
+
+## Table of Contents
+- [Why this project exists](#why-this-project-exists)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Database setup](#database-setup)
+  - [Running the development server](#running-the-development-server)
+- [Usage](#usage)
+- [Admin interface](#admin-interface)
+- [License](#license)
+
+---
+
+## Why this project exists
+It serves as a **portfolio showcase** for a junior‑level developer. The code demonstrates:
+- Basic Django project structure (project + app).
+- Use of Django’s ORM for products, orders, and order updates.
+- Server‑side rendering with Django templates and Bootstrap styling.
+- Simple cart handling using Django sessions.
+- A clean, responsive UI without a separate front‑end build pipeline.
+
+---
 
 ## Features
+| Category | Description |
+|----------|-------------|
+| **Landing page** | A marketing‑style home page (`Ecommerce/templates/index.html`) with hero section, feature cards, and footer. |
+| **Product catalogue** | Grid view of products with image, category, name, short description, and price. |
+| **Product detail** | Individual product page (`prodview`) showing full information and an "Add to cart" button. |
+| **Search** | Search page that filters products by name or description. |
+| **Cart** | Session‑based cart displayed in a pop‑over; users can adjust quantities with +/- controls and see a running total. |
+| **Checkout** | Simple checkout form that records an order in the database (no payment processing). |
+| **Order tracking** | Tracker page that shows status updates for a given order (model `OrderUpdate`). |
+| **Static pages** | About and Contact pages with placeholder content. |
+| **Admin** | Django admin configured for managing products, orders, and updates. |
 
-### Storefront (`shop` app)
+---
 
-- **Product listing** — the shop home page renders products as responsive cards showing an image, a category label, the product name, a short description, and the price.
-- **Product detail pages** — a dedicated page per product (`prodview`).
-- **Search** — a search page for finding products in the catalogue.
-- **Cart** — add products from the listing, then review the cart in a popover that lists each item, its quantity (adjustable with on-screen +/- controls), and a running total. Cart actions are confirmed with toast notifications.
-- **Checkout** — a checkout page for placing an order.
-- **Order tracking** — a tracker page for checking order status; the data model stores order updates with timestamps (see `shop/migrations/`).
-- **About and Contact** — informational pages for the store.
-
-### Landing page (`Ecommerce` project)
-
-- A standalone marketing page (`Ecommerce/templates/index.html`) with a hero section, call-to-action buttons, feature cards, and a footer with social links.
-
-### Under the hood
-
-- **Django admin** — the project includes Django's admin configuration (`shop/admin.py`); create a superuser to manage the store's data through the admin site.
-- **Migrations** — schema changes live in `shop/migrations/`, including an `OrderUpdate` model with a `timestamp` field.
-- **SQLite database** — `db.sqlite3` is committed to the repository, so the project runs out of the box.
-
-## Tech stack
-
+## Tech Stack
 | Layer | Technology |
-| --- | --- |
-| Backend | Python + Django (ORM, views, templates) |
-| Database | SQLite (Django default; `db.sqlite3` in the repo root) |
-| Frontend | Django templates, HTML, CSS, and JavaScript |
-| Styling | Bootstrap 5, Font Awesome 6, Google Fonts — loaded via CDN |
+|-------|------------|
+| **Backend** | Python 3.8+, Django (ORM, views, templates) |
+| **Database** | SQLite (default Django DB, file `db.sqlite3` included) |
+| **Frontend** | Django templates, HTML, CSS, minimal JavaScript |
+| **Styling** | Bootstrap 5, Font Awesome 6, Google Fonts (loaded via CDN) |
 
-## Getting started
+---
 
+## Getting Started
 ### Prerequisites
+- Python 3.8 or newer
+- `git` and `pip`
 
-- Python 3.8 or newer
-- git and pip
-
-### Install and run
-
+### Installation
 ```bash
 # 1. Clone the repository
 git clone https://github.com/HARSHKDH/Ecommerce-Website---My-Awesome-Cart-.git
 cd Ecommerce-Website---My-Awesome-Cart-
 
-# 2. Create and activate a virtual environment
+# 2. Create a virtual environment (optional but recommended)
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+source venv/bin/activate   # On Windows use `venv\Scripts\activate`
 
-# 3. Install Django
-#    (the repo does not include a requirements.txt, so install Django directly)
-pip install django
+# 3. Install Django (the only required package)
+pip install Django==4.2
+```
+> **Note**: The repository does not include a `requirements.txt`; installing Django manually keeps the setup simple.
 
-# 4. Apply database migrations
+### Database setup
+```bash
+# Apply migrations (creates tables in the bundled SQLite file)
 python manage.py migrate
 
-# 5. Start the development server
-python manage.py runserver
-```
-
-Open http://127.0.0.1:8000/ in your browser.
-
-### Optional: Django admin
-
-```bash
+# (Optional) Create a superuser to access the admin site
 python manage.py createsuperuser
 ```
 
-Then sign in at http://127.0.0.1:8000/admin/ to manage the store's data.
-
-### Starting from a clean database
-
-The repository ships with a `db.sqlite3` file. To start with an empty database, delete `db.sqlite3` and run `python manage.py migrate` again.
-
-## Usage example — a typical shopping flow
-
-1. **Browse** — open the shop home page; products render as cards in a responsive grid.
-2. **Add to cart** — use the add-to-cart button on a product card. A toast notification confirms the action and the cart popover updates.
-3. **Adjust quantities** — use the +/- controls in the cart popover; the total recalculates.
-4. **Checkout** — go to the checkout page and submit the order form to place an order.
-5. **Track** — open the tracker page to check the order's status.
-6. **Explore** — use search to find products, and the About / Contact pages for store information.
-
-## Project structure
-
-```text
-.
-├── manage.py                  # Django management entry point
-├── db.sqlite3                 # SQLite database (committed to the repo)
-├── Ecommerce/                 # Django project configuration
-│   ├── settings.py            # Project settings
-│   ├── urls.py                # Root URL configuration
-│   ├── views.py               # Project-level views (landing page)
-│   ├── asgi.py / wsgi.py      # ASGI / WSGI entry points
-│   └── templates/
-│       └── index.html         # Marketing landing page
-└── shop/                      # Storefront application
-    ├── models.py              # Data models (includes OrderUpdate with a timestamp)
-    ├── views.py               # Storefront views
-    ├── urls.py                # App routes
-    ├── admin.py               # Django admin configuration
-    ├── tests.py               # Test module
-    ├── migrations/            # Database migrations
-    └── templates/shop/
-        ├── basic.html         # Base template the other pages extend
-        ├── index.html         # Product listing + cart popover
-        ├── prodview.html      # Product detail page
-        ├── search.html        # Search page
-        ├── checkout.html      # Checkout page
-        ├── tracker.html       # Order tracking page
-        ├── about.html         # About page
-        └── contact.html       # Contact page
-```
-
-## Testing
-
+### Running the development server
 ```bash
-python manage.py test
+python manage.py runserver
 ```
+The site will be available at `http://127.0.0.1:8000/`.
 
-Tests live in `shop/tests.py`.
+---
 
-## Notes and limitations
+## Usage
+- **Landing page** – Open `http://127.0.0.1:8000/` to see the marketing homepage.
+- **Shop** – Visit `http://127.0.0.1:8000/shop/` to browse products.
+- **Product detail** – Click a product card or go to `http://127.0.0.1:8000/shop/prodview/<id>/` (replace `<id>` with the product’s primary key).
+- **Search** – Use the search form at `http://127.0.0.1:8000/shop/search/`.
+- **Cart** – Add items from the catalogue; the cart appears as a pop‑over where you can adjust quantities.
+- **Checkout** – Proceed to `http://127.0.0.1:8000/shop/checkout/` to place an order.
+- **Order tracking** – After checkout, note the order ID and visit `http://127.0.0.1:8000/shop/tracker/` to view status updates.
+- **Static pages** – About (`/shop/about/`) and Contact (`/shop/contact/`).
 
-- **No pinned dependencies** — there is no `requirements.txt`; install Django with `pip install django`.
-- **CDN assets** — Bootstrap, Font Awesome, and Google Fonts load from public CDNs, so pages need internet access to render fully styled.
-- **No payment processing** — checkout records order details; there is no payment-gateway integration.
-- **Development-oriented** — the project is set up to run with Django's development server (`runserver`) and ships with no production deployment configuration (no Dockerfile or Procfile).
+---
+
+## Admin Interface
+If you created a superuser, you can manage products, orders, and order updates via the Django admin at `http://127.0.0.1:8000/admin/`.
+
+---
 
 ## License
-
-Released under the MIT License — see [LICENSE](LICENSE).
+This project is released under the MIT License (see `LICENSE`).
