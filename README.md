@@ -32,6 +32,16 @@ It serves as a **portfolio showcase** for a junior‑level developer. The code d
 ---
 
 ## Features
+
+```mermaid
+flowchart LR
+    A[Catalog and Bootstrap templates] --> B[Django views]
+    B --> C[Cart and checkout]
+    C --> D[(Orders and product database)]
+    D --> E[Order tracking and admin]
+```
+
+
 | Category | Description |
 |----------|-------------|
 | **Landing page** | A marketing‑style home page (`Ecommerce/templates/index.html`) with hero section, feature cards, and footer. |
@@ -49,7 +59,7 @@ It serves as a **portfolio showcase** for a junior‑level developer. The code d
 ## Tech Stack
 | Layer | Technology |
 |-------|------------|
-| **Backend** | Python 3.8+, Django (ORM, views, templates) |
+| **Backend** | Python 3.12 recommended, Django 5.2 (ORM, views, templates) |
 | **Database** | SQLite (default Django DB, file `db.sqlite3` included) |
 | **Frontend** | Django templates, HTML, CSS, minimal JavaScript |
 | **Styling** | Bootstrap 5, Font Awesome 6, Google Fonts (loaded via CDN) |
@@ -58,7 +68,7 @@ It serves as a **portfolio showcase** for a junior‑level developer. The code d
 
 ## Getting Started
 ### Prerequisites
-- Python 3.8 or newer
+- Python 3.12 recommended
 - `git` and `pip`
 
 ### Installation
@@ -71,15 +81,16 @@ cd Ecommerce-Website---My-Awesome-Cart-
 python -m venv venv
 source venv/bin/activate   # On Windows use `venv\Scripts\activate`
 
-# 3. Install Django (the only required package)
-pip install Django==4.2
+# 3. Install the pinned project dependencies
+pip install -r requirements.txt
 ```
-> **Note**: The repository does not include a `requirements.txt`; installing Django manually keeps the setup simple.
+> Local development requires `DJANGO_DEBUG=true`. On PowerShell, use `$env:DJANGO_DEBUG='true'`; on macOS/Linux use `export DJANGO_DEBUG=true`.
 
 ### Database setup
 ```bash
-# Apply migrations (creates tables in the bundled SQLite file)
+# Apply migrations and load demo catalog
 python manage.py migrate
+python manage.py seed_catalog
 
 # (Optional) Create a superuser to access the admin site
 python manage.py createsuperuser
@@ -116,3 +127,8 @@ This project is released under the MIT License (see `LICENSE`).
 
 ## Production configuration
 Install from requirements.txt, then run `sh start.sh` on Python 3.12. Configure DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS and DATABASE_URL in the host environment. Development commands require DJANGO_DEBUG=true. The startup command imports the original 21-product demo catalog only into an empty database; it never imports customer, order, contact or account data from the old SQLite file. Bundled catalog images are collected into static files. New administrator-uploaded images require durable media storage configured separately before production use. Checkout records orders locally; this project does not include a payment gateway.
+
+
+## Local verification
+
+With development mode enabled, run `python manage.py check` and `python manage.py test`. Use fictional customer details and the demo catalog to test browsing, cart, checkout records and order tracking. No real payment is processed.
