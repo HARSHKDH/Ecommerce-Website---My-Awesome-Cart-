@@ -1,5 +1,26 @@
 # My Awesome Cart – Django E‑Commerce Demo
 
+## Quick review
+
+[![CI](https://github.com/HARSHKDH/Ecommerce-Website---My-Awesome-Cart-/actions/workflows/ci.yml/badge.svg)](https://github.com/HARSHKDH/Ecommerce-Website---My-Awesome-Cart-/actions/workflows/ci.yml) · [Workflow results and preview artifacts](https://github.com/HARSHKDH/Ecommerce-Website---My-Awesome-Cart-/actions/workflows/ci.yml) · [Author portfolio](https://harshkdh.github.io/)
+
+**Verification:** Django system checks and checkout, order and pricing tests.
+
+**Demo scope:** Seeded product catalog; no live payment gateway. When a preview job succeeds, its screenshot is available under the workflow run’s Artifacts section.
+
+### Reproduce locally
+
+Requirements: Python 3.12. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_catalog
+python manage.py test
+python manage.py runserver
+```
+
+
 **My Awesome Cart** is a small, server‑rendered e‑commerce website built with Django. It showcases a typical online‑store workflow – product browsing, detail pages, search, a client‑side cart, checkout, and order tracking – together with a separate marketing landing page.
 
 The project is intended as a learning / portfolio piece, demonstrating how to wire up Django models, views, templates, and the admin interface without any external JavaScript build steps or payment gateway integration.
