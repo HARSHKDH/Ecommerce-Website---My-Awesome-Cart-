@@ -8,6 +8,12 @@
 
 **Demo scope:** Seeded product catalog; no live payment gateway. When a preview job succeeds, its screenshot is available under the workflow run’s Artifacts section.
 
+### Application screenshot
+
+![My Awesome Cart seeded storefront](docs/screenshots/my-awesome-cart.jpg)
+
+Actual browser capture from [this CI run](https://github.com/HARSHKDH/Ecommerce-Website---My-Awesome-Cart-/actions/runs/52137283394). Catalog uses sample data; no payment gateway is involved.
+
 ### Reproduce locally
 
 Requirements: Python 3.12. Run from the repository root; see the detailed setup below for environment variables and backend configuration.
